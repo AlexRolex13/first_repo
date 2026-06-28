@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Простой сайт · Lorem Ipsum</title>
+  <!-- Чистый CSS, никаких зависимостей -->
+  <style>
+    /* ----- Глобальные стили и сброс ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f9fafc;
+      color: #1e1e2f;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* контейнер-обёртка */
+    .container {
+      max-width: 820px;
+      width: 100%;
+      background: white;
+      padding: 2.5rem 2.8rem;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06), 0 4px 10px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.2s ease;
+    }
+
+    /* заголовок + подзаголовок */
+    .header {
+      margin-bottom: 2.5rem;
+      border-bottom: 2px solid #eef0f5;
+      padding-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0b0b1a;
+      margin-bottom: 0.3rem;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #5b5b74;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      border-left: 4px solid #7b7bff;
+      padding-left: 1rem;
+      background: #f4f5fc;
+      border-radius: 0 12px 12px 0;
+      display: inline-block;
+      padding: 0.4rem 1rem 0.4rem 1.2rem;
+    }
+
+    /* карточка с текстом */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .text-block {
+      background: #fbfcff;
+      padding: 1.6rem 2rem;
+      border-radius: 20px;
+      border: 1px solid #edf0f8;
+      transition: background 0.15s;
+    }
+
+    .text-block:hover {
+      background: #ffffff;
+      border-color: #d9def0;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      color: #25253b;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* акцентный текст (lorem ipsum) */
+    .lorem-accent {
+      font-weight: 450;
+      color: #2f2f4a;
+      background: #f0f2fe;
+      padding: 0.1rem 0.4rem;
+      border-radius: 8px;
+      font-style: italic;
+    }
+
+    /* маленькая типографика для цитаты */
+    .quote {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      background: #f4f6fb;
+      padding: 1rem 1.8rem;
+      border-radius: 40px 12px 12px 40px;
+      color: #3d3d5c;
+      border-left: 6px solid #6c6cff;
+      font-style: normal;
+    }
+
+    .quote i {
+      color: #4f4f7a;
+    }
+
+    /* разделитель */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, #e0e4f0, #b8c0dc, #e0e4f0);
+      margin: 0.4rem 0 1rem 0;
+    }
+
+    /* кнопка / декоративный элемент */
+    .action {
+      margin-top: 1.8rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      background: #eaeefb;
+      color: #2b2b4a;
+      padding: 0.5rem 1.6rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 450;
+      letter-spacing: 0.4px;
+      border: 1px solid #d5dced;
+      box-shadow: inset 0 1px 2px white;
+    }
+
+    .badge span {
+      font-weight: 600;
+      color: #3d3d8a;
+    }
+
+    /* футер */
+    .footer {
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: #6f6f8a;
+      text-align: center;
+      border-top: 1px solid #e4e8f2;
+      padding-top: 1.8rem;
+      width: 100%;
+      letter-spacing: 0.2px;
+    }
+
+    .footer a {
+      color: #4a4a8a;
+      text-decoration: none;
+      border-bottom: 1px dotted #b0b8d8;
+    }
+
+    .footer a:hover {
+      color: #21216b;
+      border-bottom: 1px solid #4a4a8a;
+    }
+
+    /* адаптивность */
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem 0.8rem;
+      }
+      .container {
+        padding: 1.8rem 1.2rem;
+        border-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      .text-block {
+        padding: 1.2rem 1.2rem;
+      }
+      .subhead {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.8rem;
+      }
+      .quote {
+        padding: 0.8rem 1.2rem;
+        border-radius: 20px 8px 8px 20px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+      .container {
+        padding: 1.2rem 0.8rem;
+      }
+      .text-block {
+        padding: 1rem 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Шапка -->
+  <div class="header">
+    <h1>Lorem Ipsum</h1>
+    <div class="subhead">классический набор · для макета и вдохновения</div>
+  </div>
+
+  <!-- Основной контент -->
+  <div class="content">
+
+    <!-- Блок 1 -->
+    <div class="text-block">
+      <p>
+        <span class="lorem-accent">Lorem ipsum</span> dolor sit amet, consectetur adipiscing elit. 
+        Vivamus luctus urna sed urna ultricies ac tempor dui sagittis. 
+        In condimentum facilisis porta. Sed nec diam eu diam mattis viverra. 
+        Nulla fringilla, orci ac euismod semper, magna diam porttitor mauris, 
+        quis sollicitudin sapien justo in libero.
+      </p>
+      <p>
+        Vestibulum aliquet, <strong>purus vel convallis</strong> ultricies, 
+        ligula felis tincidunt nisl, id scelerisque justo nulla at nibh. 
+        Proin eget tortor risus. Cras ultricies ligula sed magna dictum porta.
+      </p>
+    </div>
+
+    <!-- Блок 2 -->
+    <div class="text-block">
+      <p>
+        <span class="lorem-accent">Lorem ipsum</span> dolor sit amet, consectetur adipiscing elit. 
+        Nulla porttitor accumsan tincidunt. Curabitur non nulla sit amet nisl tempus 
+        convallis quis ac lectus. Mauris blandit aliquet elit, eget tincidunt nibh 
+        pulvinar a. Donec rutrum congue leo eget malesuada.
+      </p>
+      <p>
+        Pellentesque in ipsum id orci porta dapibus. 
+        <span class="lorem-accent">Curabitur arcu erat</span>, accumsan id imperdiet et, 
+        porttitor at sem. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices 
+        posuere cubilia curae; Donec velit neque, auctor sit amet aliquam vel, ullamcorper 
+        sit amet ligula.
+      </p>
+    </div>
+
+    <!-- Блок 3 с цитатой -->
+    <div class="text-block" style="background: #f7f9ff;">
+      <p>
+        <span class="lorem-accent">Lorem ipsum</span> dolor sit amet, consectetur adipiscing elit. 
+        Quisque velit nisi, pretium ut lacinia in, elementum id enim. 
+        Donec sollicitudin molestie malesuada.
+      </p>
+      <div class="quote">
+        <i>“Sed porttitor lectus nibh. Nulla quis lorem ut libero malesuada feugiat. 
+        Curabitur aliquet quam id dui posuere blandit.”</i>
+      </div>
+      <p style="margin-top: 0.8rem;">
+        Nulla porttitor accumsan tincidunt. Vivamus magna justo, lacinia eget consectetur sed, 
+        convallis at tellus. Praesent sapien massa, convallis a pellentesque nec, egestas non nisi.
+      </p>
+    </div>
+
+    <!-- Маленький разделитель и декоративный элемент -->
+    <div class="divider"></div>
+
+    <div class="action">
+      <div class="badge">
+        ✦ <span>Lorem Ipsum</span> · стандартный текст
+      </div>
+    </div>
+
+  </div> <!-- /content -->
+
+  <!-- Футер -->
+  <div class="footer">
+    <p>
+      Текст <strong>Lorem Ipsum</strong> используется в типографике и веб-дизайне. 
+      <br>Простой сайт на HTML &amp; CSS · 2026
+    </p>
+  </div>
+
+</div> <!-- /container -->
+
+</body>
+</html>
